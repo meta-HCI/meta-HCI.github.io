@@ -1,312 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
     <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Meta-HCI: Practising Reflection in HCI Research Meetup @ CHI 2026</title>
-
-    <meta name="keywords" content="meta-science, meta-research, HCI, CHI, bibliometrics, scientometrics, HCI practices, self-reflection" />
-    <meta name="description" content="" />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'brand-beige': '#FDF1DB', // Primary background color
-                        'brand-black': '#000000', // Primary text and accent color
-                        'brand-gray': '#333333', // Secondary text
-                    },
-                    fontFamily: {
-                        sans: ['Syne', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meta-HCI: Research on how HCI does research</title>
+    <meta name="keywords" content="meta-science, meta-research, HCI, CHI, bibliometrics, scientometrics, HCI practices, self-reflection, HCIrXiv" />
+    <meta name="description" content="Meta-HCI is a community examining how HCI research is done. HCIrXiv offers 55,105 papers from 20 ACM HCI venues as open JSON, CSV and BibTeX for meta-research." />
+    <link rel="icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap');
-        
-        /* Set the primary background color for the body, which will be the default/fallback/primary section color (Beige) */
+        :root {
+            --cyan: #1F3A93;      /* cyanotype blue: bands, wall */
+            --rxiv: #6fcf97;      /* hcirxvic highlight color */
+            --cyan-deep: #152A6E; /* top menu band */
+            --paper: #F2F5FB;     /* page background */
+            --ink: #101C45;       /* text */
+            --mist: #C9D4EE;      /* rules, muted text on blue */
+            --marigold: #F6C343;  /* links on blue, focus ring */
+
+            --display: "Bricolage Grotesque", system-ui, sans-serif;
+            --body: "Source Serif 4", Georgia, serif;
+            --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+            --measure: 38rem;
+            --wide: 82rem;
+            --text: 1.375rem; /* the one smallest size: body text */
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
         body {
-            background-color: #FDF1DB;
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--body);
+            font-size: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Styling for the minimalist header/nav bar */
-        .navbar a {
-            color: #000000;
-            text-decoration: none;
-            font-weight: 500;
-            padding: 0.25rem 0.5rem;
-            transition: color 0.2s;
-        }
-        .navbar a:hover {
-            text-decoration: underline;
-        }
+        a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 2px; }
 
-        /* Custom styling for the illustration area */
-        .illustration {
-            min-height: 400px;
-            /*background-color: #000000;*/
-            color: #FDF1DB;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: serif;
-            font-size: 1.5rem;
+        .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+
+        h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+
+        /* ---------- Menu band (past events) ---------- */
+        .events-band {
+            background: var(--cyan-deep);
+            color: var(--mist);
+            font-family: var(--display);
+            font-size: var(--text);
+            padding: 0.6rem 1.5rem;
             text-align: center;
-            padding: 2rem;
         }
+        .events-band a { color: var(--marigold); margin: 0 0.35rem; }
+        .events-band .sep { opacity: 0.5; }
+
+        /* ---------- Site header ---------- */
+        .site-header .wrap {
+            display: flex; justify-content: space-between; align-items: baseline;
+            flex-wrap: wrap; gap: 0.75rem 2rem;
+            padding-top: 1.5rem; padding-bottom: 1.5rem;
+        }
+        .wordmark { font-family: var(--display); font-weight: 800; font-size: 1.6rem; text-decoration: none; letter-spacing: -0.02em; }
+        .site-nav { display: flex; gap: 1.5rem; font-family: var(--display); font-size: var(--text); }
+        .site-nav a { text-decoration: none; }
+        .site-nav a:hover { text-decoration: underline; }
+
+        /* ---------- Hero ---------- */
+        .hero .wrap { padding-top: clamp(3rem, 8vw, 6.5rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+        .hero h1 {
+            font-size: clamp(2.75rem, 7.5vw, 6.25rem);
+            font-weight: 800;
+            max-width: 13ch;
+            letter-spacing: -0.035em;
+        }
+        .hero .lede { max-width: var(--measure); font-size: 1.2em; margin: 2rem 0 2.5rem; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+        .button {
+            display: inline-block;
+            background: var(--rxiv); color: var(--paper);
+            font-family: var(--display); font-weight: 600; font-size: var(--text);
+            padding: 0.85rem 1.5rem; border-radius: 999px; text-decoration: none;
+            color: #000000;
+        }
+        .button:hover { background: var(--ink); }
+        .quiet-link { font-family: var(--display); font-size: var(--text); }
+
+        /* ---------- Venue wall (the signature element) ---------- */
+        .wall { background: var(--cyan); color: var(--paper); }
+        .wall .wrap { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+        .wall-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.5rem 3rem; margin-bottom: 2.75rem; }
+        .wall-head h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16ch; }
+        .wall-head p { max-width: 40rem; margin: 0; color: var(--mist); }
+        .wall-head a { color: var(--marigold); }
+
+        .venues {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; flex-wrap: wrap; align-items: baseline;
+            gap: 0.1em 0.45em;
+            font-family: var(--display);
+            font-size: clamp(2rem, 6vw, 4.75rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+        .venues li.journal { font-weight: 400; font-style: normal; color: var(--mist); }
+        .wall-key { margin: 2.25rem 0 0; font-size: var(--text); color: var(--mist); max-width: var(--measure); }
+        .wall-key b { color: var(--paper); font-family: var(--display); }
+
+        /* ---------- Figures row ---------- */
+        .figures .wrap { padding-top: 4.5rem; padding-bottom: 1rem; }
+        .figures dl {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+            gap: 2rem 3rem; margin: 0;
+        }
+        .figures dl > div { border-top: 3px solid var(--cyan); padding-top: 1rem; }
+        .figures dt { font-family: var(--display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+        .figures dd { margin: 0.5rem 0 0; font-size: var(--text); line-height: 1.45; }
+
+        /* ---------- Generic section ---------- */
+        .section .wrap { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+        .split { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 2rem 4rem; }
+        @media (max-width: 52rem) { .split { grid-template-columns: 1fr; } }
+        .split h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); }
+        .split .body { max-width: 46rem; }
+        .split .body > p:first-child { margin-top: 0; }
+
+        .issues { margin: 0 0 1.5rem; padding-left: 1.25em; }
+        .issues li { margin-bottom: 0.6rem; padding-left: 0.25em; }
+        .issues li::marker { color: var(--cyan); }
+
+        /* Data access table */
+        .access { width: 100%; border-collapse: collapse; margin: 1.5rem 0 0.5rem; font-size: var(--text); }
+        .access th, .access td { text-align: left; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--mist); vertical-align: top; }
+        .access th { font-family: var(--display); font-weight: 600; white-space: nowrap; }
+        .access code { font-family: var(--mono); font-size: var(--text); background: #E2E8F5; padding: 0.1em 0.35em; border-radius: 3px; word-break: normal; overflow-wrap: break-word; }
+        .fine { font-size: var(--text); color: #3A4670; }
+
+        /* Questions */
+        .questions { list-style: none; margin: 0; padding: 0; }
+        .questions li { padding: 1.25rem 0; border-bottom: 1px solid var(--mist); }
+        .questions li:first-child { padding-top: 0; }
+        .questions q { font-family: var(--display); font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; quotes: none; display: block; }
+        .questions p { margin: 0.4rem 0 0; font-size: var(--text); color: #3A4670; }
+
+        .tinted { background: #E4EAF6; }
+
+        /* ---------- Footer ---------- */
+        footer { background: var(--ink); color: var(--mist); }
+        footer .wrap { padding-top: 3.5rem; padding-bottom: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 4rem; font-size: var(--text); }
+        footer h2 { font-size: 1.75rem; color: var(--paper); margin-bottom: 0.75rem; }
+        footer a { color: var(--marigold); }
+        footer p { margin: 0 0 0.6rem; }
     </style>
 </head>
-<body class="font-sans antialiased">
+<body>
 
-    <div id="pastevents" class="bg-brand-black text-brand-beige py-2 px-8">
-        <div class="max-w-7xl mx-auto text-center">
-            <span class="text-brand-beige/80 mt-1 sm:mt-0">
-                Past Events:
-                [ <a href="meta-hci-workshop-chi25.html" class="underline hover:text-white transition-colors">Workshop @ CHI '25</a> ]
-            </span>
-        </div>
+    <div id="pastevents" class="events-band">
+        Past events:
+        <a href="meta-hci-workshop-chi25.html">Workshop @ CHI '25</a><span class="sep">|</span><a href="meta-hci-meetup-chi26.html">Meet-up @ CHI '26</a>
     </div>
-            <nav class="absolute top-8 left-0 right-0 py-6 px-8 max-w-7xl mx-auto z-10">
-        <div class="flex justify-between items-center navbar">
-            <div class="text-lg font-bold">
-                Meta-HCI: Practising Reflection in HCI Research
-            </div>
-            <div class="space-x-8 text-sm uppercase hidden md:flex">
-                <a href="#overview">Overview</a>
-                <a href="#discussion">Discussion</a>
-                <a href="#agenda">Agenda</a>
-                <a href="#organisers">Team</a>
-                <a href="#connect">Connect</a>
-            </div>
-        </div>
-    </nav>
 
-        <header class="pt-32 pb-0 md:pb-0">
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row">
-            
-                        <div class="lg:w-1/2 p-8 md:p-16 lg:p-20 flex flex-col justify-center order-1 lg:order-2">
-                <div class="text-brand-black mb-6">
-                    <p class="text-base sm:text-lg uppercase tracking-wider mb-3">
-                        CHI 2026 Meet-Up
-                    </p>
-                    <p class="text-base sm:text-lg mb-6">
-                        15 April 2026<br>
-                        Barcelona, Spain
-                    </p>
-                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-semibold leading-none mb-6">
-                        Meta-HCI
-                    </h1>
-                    <h2 class="text-3xl sm:text-4xl font-light leading-tight">
-                        Practising Reflection <br>in HCI Research
-                    </h2>
-                </div>
-            </div>
-            
-                        <div class="lg:w-1/2 flex items-end order-2 lg:order-1">
-                <div class="w-full illustration relative overflow-hidden rounded-b-xl lg:rounded-none">
-                    <div class="absolute inset-0 bg-brand-beige flex items-start justify-center">
-                        <img src="img/reflection_drawing.svg" alt="illustration with a black figure looking up into a mirror" class="w-2/3 h-auto">
-                    </div>
-                </div>
-            </div>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="wordmark" href="./">Meta-HCI</a>
+            <!--<nav class="site-nav" aria-label="Sections">
+                <a href="#data">The data</a>
+                <a href="#questions">Questions</a>
+                <a href="#connect">Contact</a>
+            </nav>-->
         </div>
     </header>
 
-    <div class="bg-brand-black text-brand-beige">
-        <main class="max-w-4xl mx-auto py-16 px-6 lg:px-8">
-            <section id="overview" class="mb-0 pt-8">
-                <h3 class="text-3xl font-bold mb-8">What is this meet-up about?</h3>
-                <div class="space-y-5 text-base leading-relaxed border-l-4 border-brand-beige pl-6">
-                    <p>This meet-up brings the CHI community together to candidly explore how reflection shapes our research, our values, and our everyday academic realities, offering a space to connect, share challenges, and build an enduring community of reflective practice.</p>
-                    <p>We invite all CHI attendees to join the <b>Meta-HCI</b> community to explore how we, as researchers and practitioners, reflect on our own practices—and how we might do so more intentionally. By fostering candid conversations about ourselves, our practices, and the structures that shape the field, the meet-up offers an opportunity for collective self-examination and connection across subfields, laying the groundwork for an enduring community of reflective practice.</p>
-
-                    <p><span >&#8594; <a href="./cfp/Meta-HCI_Self_Reflection-2026.pdf" class="text-brand-beige underline hover:text-white transition-colors">Read the event description</a> [PDF]</span>
-                    </p>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <main class="max-w-4xl mx-auto py-16 px-6 lg:px-8">
-
-        <section id="discussion" class="mb-20 pt-8">
-            <h3 class="text-3xl font-bold text-brand-black mb-12 text-center">What will we be discussing?</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <div class="px-4 py-6 border-t-4 border-brand-black text-center">
-                    <div class="text-2xl font-semibold text-brand-black mb-3">Reflection on the self</div>
-                    <p class="text-brand-gray text-sm">How do our values, emotions, assumptions, and life circumstances shape how we think, decide, and act as researchers? often in ways we rarely make explicit.</p>
-                </div>
-
-                <div class="px-4 py-6 border-t-4 border-brand-black text-center">
-                    <div class="text-2xl font-semibold text-brand-black mb-3">Reflection on practice</div>
-                    <p class="text-brand-gray text-sm">How do we actually do research: How do our methods, collaborations, ethical routines, and everyday choices shape what kinds of knowledge we produce.</p>
-                </div>
-
-                <div class="px-4 py-6 border-t-4 border-brand-black text-center">
-                    <div class="text-2xl font-semibold text-brand-black mb-3">Reflection on structures</div>
-                    <p class="text-brand-gray text-sm">How do the wider societal and institutional conditions of HCI, including power relations, publication systems, and career incentives determine what research is possible, visible, and valued?</p>
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <h1>Meta-research on HCI starts with HCI's publications</h1>
+                <p class="lede">Meta-HCI is a community of researchers who look closely at our field: what we study, how we study it, and who gets to publish. There is no event planned currently. In the meantime, the best place to start are the publications in HCI.</p>
+                <div class="cta-row">
+                    <a class="button" href="https://hcirxiv.org/">Open HCIrXiv</a>
+                    <a class="quiet-link" href="#data">See what's in it</a>
                 </div>
             </div>
         </section>
 
-        <section id="discussion" class="mb-20 pt-8">
-            <h3 class="text-3xl font-bold text-brand-black mb-12 text-center">Tools</h3>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <div class="px-4 py-6 border-t-4 border-brand-black text-center">
-                    <div class="text-2xl font-semibold text-brand-black mb-3">
-                        <a href="thermometer.html" style="text-decoration:underline">Human Thermometer</a>
-                    </div>
-                    <p class="text-brand-gray text-sm">Used for participants to physically express their opinion on a spectrum from Disagree to Agree.</p>
+        <section id="data" class="wall" aria-labelledby="wall-title">
+            <div class="wrap">
+                <div class="wall-head">
+                    <h2 id="wall-title">Twenty venues in one ACCESSIBLE archive</h2>
+                    <p><a href="https://hcirxiv.org/">HCIrXiv</a> lists papers from key ACM HCI conferences and journals as plain, fast web pages, with direct links to PDFs and a BibTeX entry for every paper. <a href="https://hcirxiv.org/venues/">Browse all venues</a>.</p>
                 </div>
-
-                <div class="px-4 py-6 border-t-4 border-brand-black text-center">
-                    <div class="text-2xl font-semibold text-brand-black mb-3">
-                        <a href="get-to-know.html" style="text-decoration:underline">Get-to-know</a>
-                    </div>
-                    <p class="text-brand-gray text-sm">Used as conversation prompt and timer in the conversational activity.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <div class="bg-brand-black text-brand-beige">
-        <main class="max-w-4xl mx-auto py-16 px-6 lg:px-8">
-            
-            <section id="agenda" class="mb-0 pt-8">
-                <h3 class="text-3xl font-bold text-brand-beige mb-10">Agenda: 90 Minutes for Collective Examination</h3>
-                
-                <ul class="space-y-8">
-                    <li class="flex flex-col md:flex-row border-b border-brand-beige/20 pb-5">
-                        <span class="font-bold text-brand-beige w-32 flex-shrink-0 text-xl">4:30 PM</span>
-                        <div class="md:ml-12">
-                            <strong class="text-lg text-brand-beige">Welcome & Framing</strong>
-                            <p class="text-brand-beige/80 text-sm mt-1">Short welcome, framing of reflection in HCI, and initial networking.</p>
-                        </div>
-                    </li>
-                    <li class="flex flex-col md:flex-row border-b border-brand-beige/20 pb-5">
-                        <span class="font-bold text-brand-beige w-32 flex-shrink-0 text-xl">4:40 PM</span>
-                        <div class="md:ml-12">
-                            <strong class="text-lg text-brand-beige">Icebreaker: Getting to know each other</strong>
-                            <p class="text-brand-beige/80 text-sm mt-1">Participants share a brief moment of reflection that shaped their research or practice.</p>
-                        </div>
-                    </li>
-                    <li class="flex flex-col md:flex-row border-b border-brand-beige/20 pb-5">
-                        <span class="font-bold text-brand-beige w-32 flex-shrink-0 text-xl">5:10 PM</span>
-                        <div class="md:ml-12">
-                            <strong class="text-lg text-brand-beige">Opinion Spectrum</strong>
-                            <p class="text-brand-beige/80 text-sm mt-1">Participants position themselves on provocative prompts (e.g., should reflection be personal or institutionalised?) to spark dialogue.</p>
-                        </div>
-                    </li>
-                    <li class="flex flex-col md:flex-row border-b border-brand-beige/20 pb-5">
-                        <span class="font-bold text-brand-beige w-32 flex-shrink-0 text-xl">5:25 PM</span>
-                        <div class="md:ml-12">
-                            <strong class="text-lg text-brand-beige">Story Circles</strong>
-                            <p class="text-brand-beige/80 text-sm mt-1">Small groups share personal accounts of reflection, including practices, barriers, and lessons learned in a candid format.</p>
-                        </div>
-                    </li>
-                    <li class="flex flex-col md:flex-row pb-5">
-                        <span class="font-bold text-brand-beige w-32 flex-shrink-0 text-xl">5:50 PM</span>
-                        <div class="md:ml-12">
-                            <strong class="text-lg text-brand-beige">Wrap-up & Future Directions</strong>
-                            <p class="text-brand-beige/80 text-sm mt-1">Collective identification of common themes and discussion of how to maintain and grow the community post-CHI.</p>
-                        </div>
-                    </li>
+                <ul class="venues">
+                    <li>CHI</li><li>CSCW</li><li>UIST</li><li>DIS</li><li>IUI</li><li>ASSETS</li><li>UbiComp / IMWUT</li><li>MobileHCI</li><li>CHI PLAY</li><li>TEI</li><li>C&amp;C</li><li>IDC</li><li>ISS</li><li>EICS</li><li>GROUP</li><li>ETRA</li>
+                    <li class="journal">TOCHI</li><li class="journal">TACCESS</li><li class="journal">TiiS</li><li class="journal">THRI</li>
                 </ul>
-            </section>
-        </main>
-    </div>
-
-    <main class="max-w-4xl mx-auto py-16 px-6 lg:px-8">
-
-        <section id="organisers" class="text-center py-12 pt-8">
-            <h3 class="text-3xl font-bold text-brand-black mb-12">Organising Committee</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-6">
-                
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=AK" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=AK'" class="rounded-full mx-auto mb-2" alt="Annika Kaltenhauser">
-                    <p class="font-semibold text-brand-black text-sm">Annika Kaltenhauser</p>
-                    <p class="text-xs text-brand-gray">University of St. Gallen</p>
-                </div>
-                
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=JA" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=JA'" class="rounded-full mx-auto mb-2" alt="James Arnéra">
-                    <p class="font-semibold text-brand-black text-sm">James Arnéra</p>
-                    <p class="text-xs text-brand-gray">University of Lausanne</p>
-                </div>
-                
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=AU" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=AU'" class="rounded-full mx-auto mb-2" alt="Amelie Unger">
-                    <p class="font-semibold text-brand-black text-sm">Amelie Unger</p>
-                    <p class="text-xs text-brand-gray">University of Luebeck</p>
-                </div>
-                
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=SP" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=SP'" class="rounded-full mx-auto mb-2" alt="Sophia Ppali">
-                    <p class="font-semibold text-brand-black text-sm">Sophia Ppali</p>
-                    <p class="text-xs text-brand-gray">CYENS Centre of Excellence</p>
-                </div>
-                
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=NB" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=NB'" class="rounded-full mx-auto mb-2" alt="Niels van Berkel">
-                    <p class="font-semibold text-brand-black text-sm">Niels van Berkel</p>
-                    <p class="text-xs text-brand-gray">Aalborg University</p>
-                </div>
-
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=BT" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=BT'" class="rounded-full mx-auto mb-2" alt="Benjamin Tag">
-                    <p class="font-semibold text-brand-black text-sm">Benjamin Tag</p>
-                    <p class="text-xs text-brand-gray">University of New South Wales</p>
-                </div>
-
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=EG" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=EG'" class="rounded-full mx-auto mb-2" alt="Elena Glassman">
-                    <p class="font-semibold text-brand-black text-sm">Elena Glassman</p>
-                    <p class="text-xs text-brand-gray">Harvard University</p>
-                </div>
-                
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=PS" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=PS'" class="rounded-full mx-auto mb-2" alt="Phoebe Sengers">
-                    <p class="font-semibold text-brand-black text-sm">Phoebe Sengers</p>
-                    <p class="text-xs text-brand-gray">Cornell University</p>
-                </div>
-
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=SH" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=SH'" class="rounded-full mx-auto mb-2" alt="Simo Hosio">
-                    <p class="font-semibold text-brand-black text-sm">Simo Hosio</p>
-                    <p class="text-xs text-brand-gray">University of Oulu</p>
-                </div>
-                
-                <div class="p-3">
-                    <img src="https://placehold.co/80x80/000000/FDF1DB?text=JO" onerror="this.src='https://placehold.co/80x80/000000/FDF1DB?text=JO'" class="rounded-full mx-auto mb-2" alt="Jonas Oppenlaender">
-                    <p class="font-semibold text-brand-black text-sm">Jonas Oppenlaender</p>
-                    <p class="text-xs text-brand-gray">University of Oulu</p>
-                </div>
-
             </div>
         </section>
 
+        <section class="figures" aria-label="HCIrXiv at a glance">
+            <div class="wrap">
+                <dl>
+                    <div><dt>&GreaterEqual;55,105</dt><dd>papers indexed</dd></div>
+                    <div><dt>2000–2026</dt><dd>years covered for CHI, CSCW and UIST (coverage varies by venue)</dd></div>
+                    <div><dt>JSON, CSV, BibTeX</dt><dd>one download per venue, no sign-up needed</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap split">
+                <h2>Why it suits meta-research</h2>
+                <div class="body">
+                    <p>Much of HCI's research is published in the ACM Digital Library, which is encumbered with several well-known issues:</p>
+                    <ul class="issues">
+                        <li>Paywalled features and meta data, even though ACM presents itself as an open access publisher.</li>
+                        <li>Pages depend heavily on JavaScript and load content in pieces, which slows reading and gets in the way of scripts and assistive technology.</li>
+                        <li>Proceedings hide their papers in collapsed sessions. Each session accordion needs to be opened manually to see what is in it.</li>
+                        <li>Blocking of agentic solutions that are increasingly being used for literature discovery.</li>
+                        <li>You cannot export large search results, and building a dataset means collecting records by hand.</li>
+                    </ul>
+                    <p>HCIrXiv makes the metadata of each paper (title, authors, abstract, DOI and PDF link) accessible.
+                        HCIrXiv's downloadable data can be loaded straight into R, Python or a spreadsheet.</p>
+                    <table class="access">
+                        <tbody>
+                            <tr><th scope="row">Everything</th><td><a href="https://hcirxiv.org/data/index.json"><code>hcirxiv.org/data/index.json</code></a><br><span class="fine">Venues, volumes and paper counts, with links to every file below.</span></td></tr>
+                            <tr><th scope="row">One venue</th><td><code>/data/chi.json</code> or <code>/data/chi.csv</code></td></tr>
+                            <tr><th scope="row">One proceedings</th><td><code>/bib/2024.chi.bib</code></td></tr>
+                            <tr><th scope="row">One paper</th><td><code>/2024.chi.17/</code> and <code>/bib/2024.chi.17.bib</code></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="fine">File names follow the pattern described on the <a href="https://hcirxiv.org/about/">HCIrXiv about page</a>. Check <code>index.json</code> for the exact name of each venue file.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="questions" class="section tinted">
+            <div class="wrap split">
+                <h2>Questions you could examine</h2>
+                <div class="body">
+                    <ul class="questions">
+                        <li>
+                            <q>What does it mean for HCI that CHI keeps growing?</q>
+                            <p>CHI published 1,249 full papers in 2025 and 1,702 in 2026. Where did the extra papers come from, and what changed in publishing?</p>
+                        </li>
+                        <li>
+                            <q>Are author teams getting bigger?</q>
+                            <p>Author lists across 26 years of proceedings show how collaboration in HCI has changed, and whether this differs between venues.</p>
+                        </li>
+                        <li>
+                            <q>Which topics come and go?</q>
+                            <p>Titles and abstracts let you follow a term, a method, or a population across venues and decades.</p>
+                        </li>
+                        <li>
+                            <q>How does HCI describes its own methods?</q>
+                            <p>Abstracts show how often papers report participant numbers, name a method, or claim generalisability. These are the practices Meta-HCI wants to reflect on.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer id="connect" class="bg-brand-black mt-20 py-16 text-brand-beige">
-        <div class="max-w-4xl mx-auto px-6 text-center text-sm">
-            <h4 class="text-2xl font-bold mb-4">Connect with us</h4>
-            <p class="text-lg font-light mb-6">
-                We hope to see you at CHI 2026 in Barcelona!
-            </p>
-            <p class="mt-4 text-brand-beige/80">
-                E-mail: <a href="mailto:contact@meta-hci.org" class="underline hover:opacity-80">contact@meta-hci.org</a>
-            </p>
-            <p class="mt-8 text-xs opacity-70">
-                2026 Meta-HCI Meet-Up | Event at CHI 2026
-            </p>
+    <footer id="connect">
+        <div class="wrap">
+            <div>
+                <h2>Get in touch</h2>
+                <p>Working on meta-research in HCI, or want to help organise the next Meta-HCI event? Write to us.</p>
+                <p><a href="mailto:contact@meta-hci.org">contact@meta-hci.org</a></p>
+            </div>
+            <div>
+                <h2>Past events</h2>
+                <p><a href="meta-hci-meetup-chi26.html">Meet-up at CHI 2026</a>, Barcelona</p>
+                <p><a href="meta-hci-workshop-chi25.html">Workshop at CHI 2025</a>, Yokohama</p>
+            </div>
         </div>
     </footer>
 
